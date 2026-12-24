@@ -4,6 +4,7 @@
 People get spreadsheets they can't analyse, because formulas and pivot tables are a skill of their own. PlainData lets a shop owner, a club treasurer or a student load a CSV and ask about it in plain English. The idea was chosen because it turns raw data into something a non-technical person can use, and because the AI has a real job: understanding the question and explaining the numbers.
 
 ## Links
+- Live app: https://plaindata.vercel.app (press "Use sample data" to try it without a file)
 - Repository: https://github.com/adhamamer7/plaindata
 - Setup, architecture, AI integration and known limits: [README](../README.md)
 
@@ -19,7 +20,9 @@ People get spreadsheets they can't analyse, because formulas and pivot tables ar
 | Totals are right over every row | `dataset.test.ts` |
 
 ## Performance and accessibility
-Lighthouse on the production build, run locally on 24 December 2026.
+The live `/ask` page scores 100 for performance, accessibility, best practices and SEO on mobile: [PageSpeed Insights report](https://pagespeed.web.dev/analysis/https-plaindata-vercel-app-ask/q3d4li8q83o1etvuucjp17?form_factor=mobile), 24 December 2026.
+
+Lighthouse on the production build, run locally the same day:
 
 | Screen | Mobile performance | Desktop performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- | --- |
@@ -44,6 +47,13 @@ axe-core reported 0 violations on every screen at 375px and 1280px, and on a con
 | Stored settings are corrupt | The defaults |
 | The question can't be answered from the file | The AI is told to say what is missing instead of guessing |
 
+## What testing the live site found
+The first real question on Vercel hung for 60 seconds and then showed an empty screen. Every local test had passed, because the stand-in AI always answered.
+
+- The model now has 30 seconds to answer, and an answer that never arrives shows an error with "Try again".
+- The default Gemini model changed to Flash-Lite, which has a larger free quota.
+- One answer said "$5,622" for a file that never names a currency. The instructions now forbid adding units the file doesn't show.
+
 ## Deployment checklist
 
 - [x] Tests, type check, lint and production build pass
@@ -51,9 +61,10 @@ axe-core reported 0 violations on every screen at 375px and 1280px, and on a con
 - [x] The API key is read on the server only, and is absent from the browser code
 - [x] Request size, history and answer length are capped
 - [x] Every screen checked at 375px and 1280px
-- [ ] Key added in Vercel for Production and Preview
-- [ ] `/health` on the live site shows "AI key: Set up"
-- [ ] A real question answered on the live site
+- [x] Key added in Vercel
+- [x] `/health` on the live site shows "AI key: Set up"
+- [x] Real questions answered on the live site, and the numbers checked against the file
+- [x] A push to another branch gets its own preview deployment
 - [ ] Spending or quota limit checked with the AI provider
 - [ ] Signed off by Adham Amer
 

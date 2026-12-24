@@ -2,6 +2,8 @@
 
 Load a CSV and ask questions about it in plain English. PlainData is for people who have a spreadsheet but don't write formulas or code.
 
+**Live app:** https://plaindata.vercel.app
+
 Your file stays in the browser. The AI receives calculated totals per column and category, common values, and only as many rows as you allow in Settings (20 by default).
 
 ## Run it

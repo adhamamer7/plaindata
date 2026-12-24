@@ -2,6 +2,7 @@ import {
   consumeStream,
   convertToModelMessages,
   createUIMessageStreamResponse,
+  smoothStream,
   streamText,
   toUIMessageStream,
   type UIMessage,
@@ -47,6 +48,8 @@ export async function POST(request: Request) {
     messages: await convertToModelMessages(input),
     maxOutputTokens: MAX_OUTPUT_TOKENS,
     timeout: TIMEOUT,
+    // Fast models send whole sentences at once. This passes them on word by word.
+    experimental_transform: smoothStream({ delayInMs: 25 }),
     // Pressing Stop ends the model call too, so it stops costing tokens.
     abortSignal: request.signal,
   });
