@@ -54,6 +54,8 @@ export function buildInstructions({
     "Rules:",
     // Accuracy first: a wrong number is worse than no number.
     "- Use only the file information below. Never invent or estimate a number.",
+    // A live test answered "$5,622" for a file that never names a currency.
+    "- Never add a currency symbol or unit that the file doesn't show. Averages are per row, so call them that.",
     "- The totals and averages were calculated over every row. Quote them, don't recalculate from the sample rows.",
     "- If the information can't answer the question, say what is missing in one sentence and suggest a question it can answer.",
     `- ${LENGTH_RULES[answerLength]}`,
