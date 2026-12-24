@@ -8,10 +8,10 @@ export const metadata: Metadata = {
 
 export default function SettingsPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12">
+    <>
       <h1 className="text-4xl">Settings</h1>
       <p className="mt-4 text-muted">These are saved in this browser only.</p>
       <SettingsForm />
-    </main>
+    </>
   );
 }
