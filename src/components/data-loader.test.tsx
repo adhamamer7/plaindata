@@ -33,6 +33,13 @@ describe("DataLoader", () => {
     expect(screen.getByRole("table")).toBeInTheDocument();
   });
 
+  it("shows the sample, moves focus to it and hides the button that loaded it", async () => {
+    render(<DataLoader />);
+    await userEvent.click(screen.getByRole("button", { name: "Use sample data" }));
+    expect(screen.getByRole("heading", { name: "sample-sales.csv" })).toHaveFocus();
+    expect(screen.queryByRole("button", { name: "Use sample data" })).not.toBeInTheDocument();
+  });
+
   it("refuses a file over the size limit", async () => {
     render(<DataLoader />);
     await upload(csv("x".repeat(MAX_FILE_BYTES + 1)));

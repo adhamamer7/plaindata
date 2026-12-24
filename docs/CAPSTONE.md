@@ -9,7 +9,7 @@ People get spreadsheets they can't analyse, because formulas and pivot tables ar
 - Setup, architecture, AI integration and known limits: [README](../README.md)
 
 ## Testing
-85 tests pass, with 87% of statements covered (`npm run coverage`). Five of the six app components have their own tests: chat, data loader, settings form, health status and message text.
+86 tests pass, with 87% of statements covered (`npm run coverage`). Five of the six app components have their own tests: chat, data loader, settings form, health status and message text.
 
 | Flow | Checked by |
 | --- | --- |
@@ -53,6 +53,7 @@ The first real question on Vercel hung for 60 seconds and then showed an empty s
 - The model now has 30 seconds to answer, and an answer that never arrives shows an error with "Try again".
 - The default Gemini model changed to Flash-Lite, which has a larger free quota.
 - One answer said "$5,622" for a file that never names a currency. The instructions now forbid adding units the file doesn't show.
+- "Use sample data" looked broken when the sample was already loaded. The button now disappears, and the file's heading takes focus.
 
 ## Deployment checklist
 
