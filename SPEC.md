@@ -17,7 +17,7 @@
 | `/health` | Health check | Shows fetched service status |
 
 ## Rules
-- The CSV stays in the browser. Only a column summary and the rows allowed in Settings go to the AI.
+- The CSV stays in the browser. Only calculated totals, common values and the rows allowed in Settings go to the AI.
 - The API key exists on the server only.
 - If the file can't answer the question, the app says so.
 
