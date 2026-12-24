@@ -17,6 +17,7 @@ It needs Node 22. Without a key everything works except the answers. A Claude ke
 | Command | What it does |
 | --- | --- |
 | `npm test` | Unit and component tests |
+| `npm run coverage` | Tests with a coverage report |
 | `npm run typecheck` | Route types, then TypeScript |
 | `npm run lint` | ESLint |
 | `npm run build` | Production build |
@@ -37,7 +38,7 @@ It needs Node 22. Without a key everything works except the answers. A Claude ke
 1. [summary.ts](src/lib/summary.ts) calculates sums, averages and totals per category in the browser, over every row. The AI explains numbers; it doesn't do the arithmetic.
 2. [route.ts](src/app/api/chat/route.ts) validates the request and streams the answer with the AI SDK. The API key is read here, on the server.
 3. [config.ts](src/lib/ai/config.ts) holds the model, limits and instructions.
-4. [chat.tsx](src/components/chat.tsx) shows the stream, with Stop, retry and scrolling that lets go when you scroll up.
+4. [chat.tsx](src/components/chat.tsx) shows the stream, with Stop, retry and scrolling that lets go when you scroll up. If the AI fails, it shows the calculated totals instead.
 
 ## Deploy to Vercel
 
@@ -58,6 +59,7 @@ The chat has no login or rate limit, so anyone with the URL can use your quota. 
 
 ## Notes
 
+- [docs/CAPSTONE.md](docs/CAPSTONE.md): brief, tests, audits, failure handling and deployment checklist
 - [SPEC.md](SPEC.md): scope
 - [WORKFLOW.md](WORKFLOW.md): one form built twice, with a vague and a precise prompt
 - [playground/NOTES.md](playground/NOTES.md): my components compared with shadcn/ui

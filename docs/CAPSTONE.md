@@ -1,0 +1,61 @@
+# PlainData: capstone entry
+
+## Project brief
+People get spreadsheets they can't analyse, because formulas and pivot tables are a skill of their own. PlainData lets a shop owner, a club treasurer or a student load a CSV and ask about it in plain English. The idea was chosen because it turns raw data into something a non-technical person can use, and because the AI has a real job: understanding the question and explaining the numbers.
+
+## Links
+- Repository: https://github.com/adhamamer7/plaindata
+- Setup, architecture, AI integration and known limits: [README](../README.md)
+
+## Testing
+84 tests pass, with 87% of statements covered (`npm run coverage`). Five of the six app components have their own tests: chat, data loader, settings form, health status and message text.
+
+| Flow | Checked by |
+| --- | --- |
+| Load a file, preview it, recover from a bad one | `data-loader.test.tsx` |
+| Ask, stream, follow up, stop, ask again | `chat.test.tsx` |
+| AI unavailable: message, retry, calculated totals | `chat.test.tsx` |
+| Half-finished formatting never shows stray symbols | `message-text.test.tsx` |
+| Totals are right over every row | `dataset.test.ts` |
+
+## Performance and accessibility
+Lighthouse on the production build, run locally on 24 December 2026.
+
+| Screen | Mobile performance | Desktop performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- | --- |
+| `/` | 97 | 100 | 100 | 100 | 100 |
+| `/data` | 100 | 100 | 100 | 100 | 100 |
+| `/ask` | 95 to 99 | 100 | 100 | 100 | 100 |
+| `/settings` | 98 | 100 | 100 | 100 | 100 |
+| `/health` | 99 | 100 | 100 | 100 | 100 |
+
+axe-core reported 0 violations on every screen at 375px and 1280px, and on a conversation with an answer and an error.
+
+**One improvement from the audit.** `/ask` scored 90 on mobile, with its largest text appearing after 3.3 seconds. The page showed only "Loading…" until its JavaScript had run. A sentence of real content now comes from the server, and the same measure is 0.8 seconds over three runs.
+
+## How it fails safely
+
+| What goes wrong | What the user sees |
+| --- | --- |
+| No API key, or the AI service is down | A plain message, "Try again", and the totals PlainData calculated without AI |
+| The connection drops mid-answer | The part already written stays, with "Try again" |
+| The file is empty, broken or too big | The reason, and any file loaded before stays |
+| Stored settings are corrupt | The defaults |
+| The question can't be answered from the file | The AI is told to say what is missing instead of guessing |
+
+## Deployment checklist
+
+- [x] Tests, type check, lint and production build pass
+- [x] No keys in the repository; `.env.example` lists the names only
+- [x] The API key is read on the server only, and is absent from the browser code
+- [x] Request size, history and answer length are capped
+- [x] Every screen checked at 375px and 1280px
+- [ ] Key added in Vercel for Production and Preview
+- [ ] `/health` on the live site shows "AI key: Set up"
+- [ ] A real question answered on the live site
+- [ ] Spending or quota limit checked with the AI provider
+- [ ] Signed off by Adham Amer
+
+**Rollback.** In Vercel, open Deployments, pick the last good one and choose Instant Rollback. Then run `git revert` on the bad commit so `main` matches.
+
+**Monitoring.** `/health` shows whether the service answers, which commit is live and whether a key is set. Failed AI calls are logged as "Chat stream failed" in the Vercel logs.
