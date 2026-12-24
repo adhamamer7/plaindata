@@ -177,6 +177,14 @@ function Conversation({ dataset }: { dataset: Dataset }) {
               >
                 Try again
               </button>
+              <details className="mt-4">
+                <summary className="cursor-pointer font-medium">
+                  See the totals PlainData calculated
+                </summary>
+                <pre className="mt-3 text-sm break-words whitespace-pre-wrap">
+                  {describeDataset(dataset, 0)}
+                </pre>
+              </details>
             </div>
           )}
         </div>
