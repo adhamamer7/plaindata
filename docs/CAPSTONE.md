@@ -67,7 +67,7 @@ The first real question on Vercel hung for 60 seconds and then showed an empty s
 - [x] Real questions answered on the live site, and the numbers checked against the file
 - [x] A push to another branch gets its own preview deployment
 - [x] Quota checked with the AI provider: Gemini free tier, 500 requests a day and 15 a minute, billing off
-- [ ] Signed off by Adham Amer
+- [x] Signed off by Adham Amer, 24 December 2026
 
 **Rollback.** In Vercel, open Deployments, pick the last good one and choose Instant Rollback. Then run `git revert` on the bad commit so `main` matches.
 
