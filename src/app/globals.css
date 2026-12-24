@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Design tokens. Components use these names, never raw hex values. */
+@theme {
+  --color-paper: #fafaf7;
+  --color-surface: #ffffff;
+  --color-ink: #161a1d;
+  --color-muted: #52595e;
+  --color-line: #d9dcd6;
+  --color-field: #7a8288;
+  --color-primary: #0b5d5a;
+  --color-primary-dark: #084543;
+  --color-tint: #e6efee;
+  --color-danger: #a32020;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-serif: "IBM Plex Serif", Georgia, serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
