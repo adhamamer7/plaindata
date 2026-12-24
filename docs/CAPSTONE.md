@@ -8,7 +8,7 @@ People get spreadsheets they can't analyse, because formulas and pivot tables ar
 - Setup, architecture, AI integration and known limits: [README](../README.md)
 
 ## Testing
-84 tests pass, with 87% of statements covered (`npm run coverage`). Five of the six app components have their own tests: chat, data loader, settings form, health status and message text.
+85 tests pass, with 87% of statements covered (`npm run coverage`). Five of the six app components have their own tests: chat, data loader, settings form, health status and message text.
 
 | Flow | Checked by |
 | --- | --- |
@@ -38,6 +38,7 @@ axe-core reported 0 violations on every screen at 375px and 1280px, and on a con
 | What goes wrong | What the user sees |
 | --- | --- |
 | No API key, or the AI service is down | A plain message, "Try again", and the totals PlainData calculated without AI |
+| The AI is too slow | After 30 seconds at most, a message and "Try again" |
 | The connection drops mid-answer | The part already written stays, with "Try again" |
 | The file is empty, broken or too big | The reason, and any file loaded before stays |
 | Stored settings are corrupt | The defaults |

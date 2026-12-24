@@ -7,7 +7,7 @@ import {
   type UIMessage,
 } from "ai";
 import { z } from "zod";
-import { buildInstructions, getModel, MAX_HISTORY, MAX_OUTPUT_TOKENS } from "@/lib/ai/config";
+import { buildInstructions, getModel, MAX_HISTORY, MAX_OUTPUT_TOKENS, TIMEOUT } from "@/lib/ai/config";
 import { settingsSchema } from "@/lib/settings";
 import { MAX_CONTEXT_CHARS } from "@/lib/summary";
 
@@ -46,6 +46,7 @@ export async function POST(request: Request) {
     instructions: buildInstructions(rest),
     messages: await convertToModelMessages(input),
     maxOutputTokens: MAX_OUTPUT_TOKENS,
+    timeout: TIMEOUT,
     // Pressing Stop ends the model call too, so it stops costing tokens.
     abortSignal: request.signal,
   });

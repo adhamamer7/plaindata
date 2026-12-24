@@ -49,7 +49,11 @@ function NoFile() {
 }
 
 function Conversation({ dataset }: { dataset: Dataset }) {
-  const { messages, sendMessage, regenerate, stop, status, error } = useChat();
+  // A finished answer always has a finish reason. Without one it timed out or was cut off.
+  const [cutOff, setCutOff] = useState(false);
+  const { messages, sendMessage, regenerate, stop, status, error } = useChat({
+    onFinish: ({ finishReason }) => setCutOff(finishReason === undefined),
+  });
   const [input, setInput] = useState("");
   const [stopped, setStopped] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -60,6 +64,8 @@ function Conversation({ dataset }: { dataset: Dataset }) {
   // From the moment a question is sent until the first visible text of its answer.
   const thinking = busy && !(last?.role === "assistant" && getText(last));
 
+  const failed = !busy && !stopped && (error !== undefined || cutOff);
+
   // Read at send time, so a change in Settings counts from the next question.
   function requestOptions() {
     const { displayName, answerLength, rowsShared } = loadSettings();
@@ -69,6 +75,7 @@ function Conversation({ dataset }: { dataset: Dataset }) {
   function ask(text: string) {
     if (busy || !text.trim()) return;
     setStopped(false);
+    setCutOff(false);
     setInput("");
     jumpToLatest();
     inputRef.current?.focus();
@@ -163,13 +170,14 @@ function Conversation({ dataset }: { dataset: Dataset }) {
 
           {stopped && !busy && <p className="text-sm text-muted">You stopped this answer.</p>}
 
-          {error && !busy && (
+          {failed && (
             <div role="alert" className="rounded-md border border-danger p-4">
               <p className="text-danger">{describeError(error)}</p>
               <button
                 type="button"
                 onClick={() => {
                   setStopped(false);
+                  setCutOff(false);
                   jumpToLatest();
                   void regenerate(requestOptions());
                 }}
@@ -248,7 +256,8 @@ function getText(message: UIMessage): string {
 }
 
 /** Shows our own messages, and hides raw browser or hosting errors. */
-function describeError(error: Error): string {
+function describeError(error: Error | undefined): string {
+  if (!error) return "The AI took too long and the answer was cut off.";
   return error.message.startsWith("The AI ")
     ? error.message
     : "The answer didn't come through. Check your connection and try again.";

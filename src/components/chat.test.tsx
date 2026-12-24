@@ -35,7 +35,7 @@ function fakeServer() {
     write: (delta: string) => controller.enqueue(event({ type: "text-delta", id: "t", delta })),
     finish: () => {
       controller.enqueue(event({ type: "text-end", id: "t" }));
-      controller.enqueue(event({ type: "finish" }));
+      controller.enqueue(event({ type: "finish", finishReason: "stop" }));
       controller.enqueue(encoder.encode("data: [DONE]\n\n"));
       controller.close();
     },
@@ -73,6 +73,7 @@ describe("Chat", () => {
     expect(await screen.findByText("15")).toBeInTheDocument();
     server.finish();
     await screen.findByText("Answer finished");
+    expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
 
     await userEvent.type(box, "And North?{Enter}");
     await waitFor(() => expect(server.bodies).toHaveLength(2));
@@ -108,6 +109,14 @@ describe("Chat", () => {
     expect(screen.getByText(/sum 15, average 7.5/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+  });
+
+  it("says so when the connection closes without an answer", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("", { headers: { "content-type": "text/event-stream" } })));
+    render(<Chat />);
+    await userEvent.type(screen.getByLabelText("Your question"), "Hi{Enter}");
+    expect(await screen.findByText(/took too long/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
   });
 
   it("hides raw server errors", async () => {

@@ -14,7 +14,7 @@ import { aiProvider } from "./env";
 // so the model has to read and explain, not compute.
 const DEFAULT_MODELS = {
   anthropic: "claude-haiku-5-5",
-  google: "gemini-flash-latest", // has a free tier
+  google: "gemini-3.5-flash-lite", // the free tier allows far more requests than for Flash
 };
 
 /** Null when the server has no API key. The route turns that into a clear message. */
@@ -27,6 +27,12 @@ export function getModel(): LanguageModel | null {
 
 /** A ceiling on cost per answer. Some models also spend this budget on thinking. */
 export const MAX_OUTPUT_TOKENS = 2_000;
+
+/**
+ * Give up while the route (60 seconds at most) can still send an error. Without
+ * this the host cuts the connection and the reader sees nothing.
+ */
+export const TIMEOUT = { firstChunkMs: 12_000, totalMs: 30_000 };
 
 /** Only the latest messages are sent, so a long chat doesn't get slower and more expensive. */
 export const MAX_HISTORY = 12;
