@@ -71,3 +71,10 @@ The first real question on Vercel hung for 60 seconds and then showed an empty s
 **Rollback.** In Vercel, open Deployments, pick the last good one and choose Instant Rollback. Then run `git revert` on the bad commit so `main` matches.
 
 **Monitoring.** `/health` shows whether the service answers, which commit is live and whether a key is set. Failed AI calls are logged as "Chat stream failed" in the Vercel logs.
+
+## Reflection
+**What was hardest, and why?** Trying to do the work by myself before using AI.
+
+**What would I do differently next time?** I would work on being more efficient overall when I take on a capstone.
+
+**What surprised me?** How simple the capstone was once I understood what I needed to do.
